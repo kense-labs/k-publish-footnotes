@@ -1,7 +1,7 @@
 namespace publish_footnotes;
 
 import std;
-import .internal.core;
+import .internal.publish_footnotes_core;
 
 struct FootnoteNumbering {
     ok:          bool = false,
@@ -20,7 +20,7 @@ fn number_notes(pages: const i64[:], n: i64, per_page: bool) -> FootnoteNumberin
     if n <= 0 || n > 16 || n > pages.len {
         return FootnoteNumbering { ok: false, rc: 1, .. };
     }
-    if !core::pages_monotonic(pages, n) {
+    if !publish_footnotes_core::pages_monotonic(pages, n) {
         return FootnoteNumbering { ok: false, rc: 2, .. };
     }
     var cur:       i64 = 0;
