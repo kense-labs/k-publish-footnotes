@@ -10,13 +10,13 @@ struct FootnoteNumbering {
     last_number: i64  = 0,
 }
 
-fn footnotes_diagnostic(rc: i64) -> const u8[:] {
+inline fn footnotes_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "empty_footnote_list"; }
     return "non_monotonic_or_invalid_page_numbers";
 }
 
-fn number_notes(pages: const i64[:], n: i64, per_page: bool) -> FootnoteNumbering {
+inline fn number_notes(pages: const i64[:], n: i64, per_page: bool) -> FootnoteNumbering {
     if n <= 0 || n > 16 || n > pages.len {
         return FootnoteNumbering { ok: false, rc: 1, .. };
     }
